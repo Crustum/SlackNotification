@@ -203,7 +203,7 @@ class BlockKitMessage
 
         $image = new ImageBlock($url, $altText);
 
-        if ($callback !== null) {
+        if ($callback instanceof Closure) {
             $callback($image);
         }
 
@@ -374,7 +374,7 @@ class BlockKitMessage
      */
     public function toArray(): array
     {
-        if (empty($this->blocks) && $this->text === null) {
+        if ($this->blocks === [] && $this->text === null) {
             throw new LogicException('Slack messages must contain at least a text message or block.');
         }
 
@@ -384,7 +384,7 @@ class BlockKitMessage
 
         $optionalFields = array_filter([
             'text' => $this->text,
-            'blocks' => !empty($this->blocks)
+            'blocks' => $this->blocks !== []
                 ? array_map(
                     fn($block) => $block instanceof BlockInterface ? $block->toArray() : $block,
                     $this->blocks,
@@ -399,7 +399,7 @@ class BlockKitMessage
             'unfurl_links' => $this->unfurlLinks,
             'unfurl_media' => $this->unfurlMedia,
             'username' => $this->username,
-        ], fn($value) => $value !== null);
+        ], fn($value): bool => $value !== null);
 
         return array_merge([
             'channel' => $this->channel,

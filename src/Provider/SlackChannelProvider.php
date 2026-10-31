@@ -72,6 +72,6 @@ class SlackChannelProvider implements ChannelProviderInterface
         return array_filter([
             'webhook' => $webhook !== false ? $webhook : null,
             'bot_user_oauth_token' => $token !== false ? $token : null,
-        ], fn($value) => $value !== null);
+        ], fn($value): bool => $value !== null);
     }
 }

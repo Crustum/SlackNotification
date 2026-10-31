@@ -36,9 +36,9 @@ class HeaderBlock implements BlockInterface
      */
     public function __construct(string $text, ?Closure $callback = null)
     {
-        $this->text = $object = new PlainTextOnlyTextObject($text, 150);
-
-        if ($callback !== null) {
+        $this->text = new PlainTextOnlyTextObject($text, 150);
+        $object = $this->text;
+        if ($callback instanceof Closure) {
             $callback($object);
         }
     }
@@ -67,7 +67,7 @@ class HeaderBlock implements BlockInterface
 
         $optionalFields = array_filter([
             'block_id' => $this->blockId,
-        ], fn($value) => $value !== null);
+        ], fn($value): bool => $value !== null);
 
         return array_merge([
             'type' => 'header',

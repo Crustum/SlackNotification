@@ -66,9 +66,9 @@ class ConfirmObject implements ObjectInterface
      */
     public function title(string $title): PlainTextOnlyTextObject
     {
-        $this->title = $object = new PlainTextOnlyTextObject($title, 100);
+        $this->title = new PlainTextOnlyTextObject($title, 100);
 
-        return $object;
+        return $this->title;
     }
 
     /**
@@ -79,9 +79,9 @@ class ConfirmObject implements ObjectInterface
      */
     public function text(string $text): TextObject
     {
-        $this->text = $object = new TextObject($text, 300);
+        $this->text = new TextObject($text, 300);
 
-        return $object;
+        return $this->text;
     }
 
     /**
@@ -92,9 +92,9 @@ class ConfirmObject implements ObjectInterface
      */
     public function confirm(string $label): PlainTextOnlyTextObject
     {
-        $this->confirm = $object = new PlainTextOnlyTextObject($label, 30);
+        $this->confirm = new PlainTextOnlyTextObject($label, 30);
 
-        return $object;
+        return $this->confirm;
     }
 
     /**
@@ -105,9 +105,9 @@ class ConfirmObject implements ObjectInterface
      */
     public function deny(string $label): PlainTextOnlyTextObject
     {
-        $this->deny = $object = new PlainTextOnlyTextObject($label, 30);
+        $this->deny = new PlainTextOnlyTextObject($label, 30);
 
-        return $object;
+        return $this->deny;
     }
 
     /**
@@ -129,7 +129,7 @@ class ConfirmObject implements ObjectInterface
     {
         $optionalFields = array_filter([
             'style' => $this->style,
-        ], fn($value) => $value !== null);
+        ], fn($value): bool => $value !== null);
 
         return array_merge([
             'title' => $this->title->toArray(),

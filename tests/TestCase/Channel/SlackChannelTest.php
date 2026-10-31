@@ -24,7 +24,7 @@ class SlackChannelTest extends TestCase
      */
     public function testSendWithStringMessage(): void
     {
-        $mockResponse = $this->createMock(Response::class);
+        $mockResponse = $this->createStub(Response::class);
         $mockResponse->method('isOk')->willReturn(true);
         $mockResponse->method('getJson')->willReturn(['ok' => true]);
 
@@ -35,9 +35,9 @@ class SlackChannelTest extends TestCase
 
         $channel = new SlackWebhookChannel(['webhook' => 'https://hooks.slack.com/test'], $mockClient);
 
-        $entity = $this->createMock(EntityInterface::class);
+        $entity = $this->createStub(EntityInterface::class);
 
-        $notification = $this->createMock(TestSlackNotification::class);
+        $notification = $this->createStub(TestSlackNotification::class);
         $notification->method('toSlack')->willReturn('Test message');
 
         $result = $channel->send($entity, $notification);
@@ -53,8 +53,8 @@ class SlackChannelTest extends TestCase
     {
         $channel = new SlackWebhookChannel(['webhook' => 'https://hooks.slack.com/test']);
 
-        $entity = $this->createMock(EntityInterface::class);
-        $notification = $this->createMock(Notification::class);
+        $entity = $this->createStub(EntityInterface::class);
+        $notification = $this->createStub(Notification::class);
 
         $result = $channel->send($entity, $notification);
         $this->assertNull($result);
@@ -69,9 +69,9 @@ class SlackChannelTest extends TestCase
     {
         $channel = new SlackWebhookChannel([]);
 
-        $entity = $this->createMock(EntityInterface::class);
+        $entity = $this->createStub(EntityInterface::class);
 
-        $notification = $this->createMock(TestSlackNotification::class);
+        $notification = $this->createStub(TestSlackNotification::class);
         $notification->method('toSlack')->willReturn(SlackMessage::create('Test'));
 
         $this->expectException(CouldNotSendNotification::class);

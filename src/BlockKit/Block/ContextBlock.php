@@ -80,7 +80,7 @@ class ContextBlock implements BlockInterface
             throw new InvalidArgumentException('Maximum length for the block_id field is 255 characters.');
         }
 
-        if (empty($this->elements)) {
+        if ($this->elements === []) {
             throw new LogicException('There must be at least one element in each context block.');
         }
 
@@ -90,12 +90,12 @@ class ContextBlock implements BlockInterface
 
         $optionalFields = array_filter([
             'block_id' => $this->blockId,
-        ], fn($value) => $value !== null);
+        ], fn($value): bool => $value !== null);
 
         return array_merge([
             'type' => 'context',
             'elements' => array_map(
-                fn(TextObject|ImageElement $element) => $element->toArray(),
+                fn(TextObject|ImageElement $element): array => $element->toArray(),
                 $this->elements,
             ),
         ], $optionalFields);

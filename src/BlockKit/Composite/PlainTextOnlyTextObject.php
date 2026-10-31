@@ -89,7 +89,7 @@ class PlainTextOnlyTextObject implements ObjectInterface
     {
         $optionalFields = array_filter([
             'emoji' => $this->emoji,
-        ], fn($value) => $value !== null);
+        ], fn($value): bool => $value !== null);
 
         return array_merge([
             'type' => 'plain_text',

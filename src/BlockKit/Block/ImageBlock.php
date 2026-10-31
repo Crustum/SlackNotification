@@ -96,9 +96,9 @@ class ImageBlock implements BlockInterface
      */
     public function title(string $title): PlainTextOnlyTextObject
     {
-        $this->title = $object = new PlainTextOnlyTextObject($title, 2000);
+        $this->title = new PlainTextOnlyTextObject($title, 2000);
 
-        return $object;
+        return $this->title;
     }
 
     /**
@@ -117,7 +117,7 @@ class ImageBlock implements BlockInterface
         $optionalFields = array_filter([
             'block_id' => $this->blockId,
             'title' => $this->title?->toArray(),
-        ], fn($value) => $value !== null);
+        ], fn($value): bool => $value !== null);
 
         return array_merge([
             'type' => 'image',

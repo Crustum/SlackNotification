@@ -82,7 +82,7 @@ class StaticSelectElement extends SelectElement
     {
         $options = array_values($this->options);
 
-        $options = array_map(fn(SelectOption $option) => $option->toArray(), $options);
+        $options = array_map(fn(SelectOption $option): array => $option->toArray(), $options);
 
         return array_filter(array_merge([
             'type' => 'static_select',

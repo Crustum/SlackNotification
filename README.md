@@ -8,7 +8,7 @@ The plugin uses the CakePHP HTTP client with no external dependencies, provides 
 
 ## Requirements
 
-* PHP 8.2+
+* PHP 8.5+
 * CakePHP Notification Plugin
 
 See [Versions.md](docs/Versions.md) for the supported CakePHP versions.

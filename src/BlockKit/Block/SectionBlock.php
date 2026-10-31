@@ -64,9 +64,9 @@ class SectionBlock implements BlockInterface
      */
     public function text(string $text): TextObject
     {
-        $this->text = $object = new TextObject($text, 3000);
+        $this->text = new TextObject($text, 3000);
 
-        return $object;
+        return $this->text;
     }
 
     /**
@@ -105,7 +105,7 @@ class SectionBlock implements BlockInterface
             throw new InvalidArgumentException('Maximum length for the block_id field is 255 characters.');
         }
 
-        if ($this->text === null && empty($this->fields)) {
+        if (!$this->text instanceof TextObject && $this->fields === []) {
             throw new LogicException('A section requires at least the text or fields to be set.');
         }
 
@@ -117,10 +117,10 @@ class SectionBlock implements BlockInterface
             'text' => $this->text?->toArray(),
             'block_id' => $this->blockId,
             'accessory' => $this->accessory?->toArray(),
-            'fields' => !empty($this->fields)
-                ? array_map(fn(TextObject $element) => $element->toArray(), $this->fields)
+            'fields' => $this->fields !== []
+                ? array_map(fn(TextObject $element): array => $element->toArray(), $this->fields)
                 : null,
-        ], fn($value) => $value !== null);
+        ], fn($value): bool => $value !== null);
 
         return array_merge([
             'type' => 'section',

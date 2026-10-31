@@ -23,7 +23,7 @@ class SlackWebApiChannelTest extends TestCase
      */
     public function testSendWithBlockKitMessage(): void
     {
-        $mockResponse = $this->createMock(Response::class);
+        $mockResponse = $this->createStub(Response::class);
         $mockResponse->method('isOk')->willReturn(true);
         $mockResponse->method('isSuccess')->willReturn(true);
         $mockResponse->method('getJson')->willReturn(['ok' => true, 'ts' => '1234567890.123456']);
@@ -34,10 +34,8 @@ class SlackWebApiChannelTest extends TestCase
             ->with(
                 SlackWebApiChannel::API_ENDPOINT,
                 $this->anything(),
-                $this->callback(function ($options) {
-                    return isset($options['headers']['Authorization'])
-                        && str_contains($options['headers']['Authorization'], 'Bearer ');
-                }),
+                $this->callback(fn(array $options): bool => isset($options['headers']['Authorization'])
+                    && str_contains($options['headers']['Authorization'], 'Bearer ')),
             )
             ->willReturn($mockResponse);
 
@@ -46,7 +44,7 @@ class SlackWebApiChannelTest extends TestCase
         $entity = new TestRoutableEntity();
         $entity->setRouteInfo('#general');
 
-        $notification = $this->createMock(TestSlackWebApiNotification::class);
+        $notification = $this->createStub(TestSlackWebApiNotification::class);
         $message = new BlockKitMessage();
         $message->text('Test message')->to('#general');
         $notification->method('toSlack')->willReturn($message);
@@ -71,7 +69,7 @@ class SlackWebApiChannelTest extends TestCase
         $entity = new TestRoutableEntity();
         $entity->setRouteInfo('#general');
 
-        $notification = $this->createMock(TestSlackWebApiNotification::class);
+        $notification = $this->createStub(TestSlackWebApiNotification::class);
         $message = new BlockKitMessage();
         $message->text('Test')->to('#general');
         $notification->method('toSlack')->willReturn($message);
@@ -91,9 +89,9 @@ class SlackWebApiChannelTest extends TestCase
 
         $channel = new SlackWebApiChannel(['bot_user_oauth_token' => 'xoxb-test']);
 
-        $entity = $this->createMock(EntityInterface::class);
+        $entity = $this->createStub(EntityInterface::class);
 
-        $notification = $this->createMock(TestSlackWebApiNotification::class);
+        $notification = $this->createStub(TestSlackWebApiNotification::class);
         $message = new BlockKitMessage();
         $message->text('Test');
         $notification->method('toSlack')->willReturn($message);

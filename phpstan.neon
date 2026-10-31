@@ -1,11 +1,12 @@
 includes:
     - phpstan-baseline.neon
+    - vendor/cakedc/cakephp-phpstan/extension.neon
 
 parameters:
     level: 8
     bootstrapFiles:
         - tests/bootstrap.php
-    paths:
-        - src
+    cakeDC:
+        appNamespace: TestApp
 
 services:

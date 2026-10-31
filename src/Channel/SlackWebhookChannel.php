@@ -154,10 +154,10 @@ class SlackWebhookChannel implements ChannelInterface
             'link_names' => $message->getLinkNames(),
             'unfurl_links' => $message->getUnfurlLinks(),
             'unfurl_media' => $message->getUnfurlMedia(),
-        ], fn($value) => $value !== null && $value !== '');
+        ], fn($value): bool => $value !== null && $value !== '');
 
         $attachments = $this->buildAttachments($message);
-        if (!empty($attachments)) {
+        if ($attachments !== []) {
             $payload['attachments'] = $attachments;
         }
 
@@ -209,7 +209,7 @@ class SlackWebhookChannel implements ChannelInterface
             'footer_icon' => $attachment->getFooterIcon(),
             'ts' => $attachment->getTimestamp(),
             'callback_id' => $attachment->getCallbackId(),
-        ], fn($value) => $value !== null);
+        ], fn($value): bool => $value !== null);
     }
 
     /**
@@ -234,6 +234,6 @@ class SlackWebhookChannel implements ChannelInterface
             }
         }
 
-        return !empty($fields) ? $fields : null;
+        return $fields !== [] ? $fields : null;
     }
 }

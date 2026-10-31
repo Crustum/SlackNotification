@@ -18,8 +18,11 @@ class SlackMessage
      * Message level constants
      */
     public const LEVEL_INFO = 'info';
+
     public const LEVEL_SUCCESS = 'success';
+
     public const LEVEL_WARNING = 'warning';
+
     public const LEVEL_ERROR = 'error';
 
     /**

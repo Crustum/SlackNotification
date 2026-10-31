@@ -20,7 +20,7 @@ class SlackNotificationPlugin extends BasePlugin
      *
      * Registers the Slack channel with the notification registry.
      *
-     * @param \Cake\Core\PluginApplicationInterface<\Cake\Core\PluginInterface> $app Application instance
+     * @param \Cake\Core\PluginApplicationInterface $app Application instance
      * @return void
      */
     public function bootstrap(PluginApplicationInterface $app): void
@@ -31,7 +31,7 @@ class SlackNotificationPlugin extends BasePlugin
             'Notification.Registry.discover',
             function ($event): void {
                 $registry = $event->getSubject();
-                (new SlackChannelProvider())->register($registry);
+                new SlackChannelProvider()->register($registry);
             },
         );
     }

@@ -43,7 +43,7 @@ class DividerBlock implements BlockInterface
 
         $optionalFields = array_filter([
             'block_id' => $this->blockId,
-        ], fn($value) => $value !== null);
+        ], fn($value): bool => $value !== null);
 
         return array_merge([
             'type' => 'divider',

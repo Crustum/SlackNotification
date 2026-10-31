@@ -19,6 +19,7 @@ class ButtonElement implements ElementInterface, AccessoryInterface
     use GeneratesDefaultIdsTrait;
 
     public const STYLE_PRIMARY = 'primary';
+
     public const STYLE_DANGER = 'danger';
 
     /**
@@ -81,7 +82,7 @@ class ButtonElement implements ElementInterface, AccessoryInterface
         $this->text = new PlainTextOnlyTextObject($text, 75);
         $this->id($this->resolveDefaultId('button_', $text));
 
-        if ($callback !== null) {
+        if ($callback instanceof Closure) {
             $callback($this->text);
         }
     }
@@ -170,9 +171,9 @@ class ButtonElement implements ElementInterface, AccessoryInterface
      */
     public function confirm(string $text, ?Closure $callback = null): ConfirmObject
     {
-        $this->confirm = $confirm = new ConfirmObject($text);
-
-        if ($callback !== null) {
+        $this->confirm = new ConfirmObject($text);
+        $confirm = $this->confirm;
+        if ($callback instanceof Closure) {
             $callback($confirm);
         }
 
@@ -207,7 +208,7 @@ class ButtonElement implements ElementInterface, AccessoryInterface
             'style' => $this->style,
             'confirm' => $this->confirm?->toArray(),
             'accessibility_label' => $this->accessibilityLabel,
-        ], fn($value) => $value !== null);
+        ], fn($value): bool => $value !== null);
 
         return array_merge([
             'type' => 'button',
